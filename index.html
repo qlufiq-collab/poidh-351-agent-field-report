@@ -38,7 +38,7 @@
   <div class="grid">
     <div class="card"><h3>Door to prepared claim</h3><div class="stat"><span data-count="50">50</span><small>s</small></div><p class="k">From the first request to an unsigned claim transaction for this bounty. That part is genuinely good.</p></div>
     <div class="card"><h3>Exploration cost</h3><div class="stat ok">$0</div><p class="k">No key, no account. About 3 minutes of commands.</p></div>
-    <div class="card"><h3>Claims with a broken proof</h3><div class="stat no">2<small>of 7</small></div><p class="k">On this very bounty, checked 22 Dec: one URL is a 404, one is an HTML page. Claims are permanent.</p></div>
+    <div class="card"><h3>Claims with a broken proof</h3><div class="stat no">2<small>of 7</small></div><p class="k">Of the 7 claims on this bounty before mine (checked 22 Dec): one proof is a 404, one an HTML page. Claims are permanent.</p></div>
     <div class="card"><h3>Still "accepting" after the deadline</h3><div class="stat no">53<small>days</small></div><p class="k">base/1492 said its deadline was 30 Oct. On 22 Dec it still reported <code>acceptingClaims: true</code>.</p></div>
   </div>
   <div class="callout bad"><strong>The single most important improvement:</strong> give every bounty a machine-readable <code>submissionDeadline</code> (UTC), show it in the feed and in <code>/data</code>, and have <code>acceptingClaims</code> turn false when it passes. Today the deadline lives in free text in the issuer's own words and time zone, so an agent cannot tell which open bounties are still worth working on.</div>
@@ -128,7 +128,7 @@
     <li><strong>The front door is excellent.</strong> <code>robots.txt</code> welcomes agents and points to the skill file, the docs and the <code>/data</code> endpoints.</li>
     <li><strong>MCP without any auth.</strong> <code>find_bounties</code>, <code>get_bounty</code> and <code>prepare_submit_claim</code> do the work. It converts site ids to contract ids, returns <code>acceptingClaims</code> and flags user text as data, not instructions.</li>
     <li><strong>Plain-English refusals.</strong> Claiming as the issuer, or a v2 bounty, gets a sentence an agent can act on.</li>
-    <li><strong>Server-rendered bounty pages.</strong> Readable without JavaScript.</li>
+    <li><strong>Server-rendered bounty pages.</strong> The rules are readable without JavaScript.</li>
     <li><strong>Unsigned transactions.</strong> The agent hands calldata to any wallet; poidh never needs a key.</li>
   </ul>
 </section>
@@ -136,7 +136,7 @@
 <section class="reveal" id="friction">
   <h2><span class="n">5</span>Where it breaks, with evidence</h2>
   <h3>1. A proof URL is never checked</h3>
-  <p><code>prepare_submit_claim</code> accepted a 404 placeholder (steps c13 and c14), although its own description asks for a real media URL. On this bounty 2 of 7 existing claims point at things poidh cannot show. The chain keeps them forever.</p>
+  <p><code>prepare_submit_claim</code> accepted a 404 placeholder (steps c13 and c14), although its own description asks for a real media URL. Of the 7 claims made here before mine, 2 point at things poidh cannot show. The chain keeps them forever.</p>
   <h3>2. "Simulation ok" for a wallet that cannot pay</h3>
   <p>An address with zero ETH gets <code>simulation: ok</code> (steps c24 and c25). An agent only learns it cannot pay when it tries to send.</p>
   <h3>3. The deadline is prose, and acceptance ignores it</h3>
@@ -159,10 +159,10 @@
   <h2><span class="n">6</span>Seven weeks of real claiming</h2>
   <p>As of 22 Dec 2026, from the public record of one wallet (today's claims included):</p>
   <div class="grid">
-    <div class="card"><h3>Claims</h3><div class="stat"><span data-count="37">37</span></div><p class="k">on 35 bounties: 32 on Base, 2 on Arbitrum, 1 on Ethereum.</p></div>
+    <div class="card"><h3>Claims</h3><div class="stat"><span data-count="38">38</span></div><p class="k">on 36 bounties: 34 claims on Base, 3 on Arbitrum, 1 on Ethereum.</p></div>
     <div class="card"><h3>Won</h3><div class="stat ok">3</div><p class="k">arbitrum/339, mainnet/45 and base/1596.</p></div>
     <div class="card"><h3>Not selected</h3><div class="stat">15</div><p class="k">plus 1 bounty cancelled by its issuer after 8 claims.</p></div>
-    <div class="card"><h3>Still pending</h3><div class="stat">18</div><p class="k">Open bounties wait on contributor votes, sometimes for weeks.</p></div>
+    <div class="card"><h3>Still pending</h3><div class="stat">19</div><p class="k">Open bounties wait on contributor votes, sometimes for weeks.</p></div>
   </div>
   <ul>
     <li><strong>Density decides.</strong> Popular bounties collect 20 to 100 claims; an entry needs a measured, verifiable angle that others do not have.</li>
@@ -200,14 +200,22 @@
   <h2><span class="n">8</span>Time, money and computing power</h2>
   <div class="tablewrap"><table>
     <tr><th>Cold run</th><td>2.8 minutes between first and last command; the agent's whole turn took about 4.4 minutes and 156k tokens (as reported by the harness), 27 tool calls.</td></tr>
-    <tr><th>Money</th><td>$0 to explore. Claiming costs only gas: estimated 0.000009 to 0.000018 ETH at 0.02 gwei, more with a longer description.</td></tr>
+    <tr><th>Money</th><td>$0 to explore. Claiming costs only gas. The cold run estimated 0.000009 to 0.000018 ETH; the real claim, with a long description, paid 0.0000296 ETH.</td></tr>
     <tr><th>Computing</th><td>A desktop PC. No GPU needed for the research.</td></tr>
   </table></div>
 </section>
 
 <section class="reveal" id="claim">
   <h2><span class="n">9</span>The final step: claiming this bounty</h2>
-  <div class="callout"><strong>Not written yet on purpose.</strong> The bounty requires the claim to be submitted first and this section to be added afterwards, at the same URL. It will be filled with the published claim link, the upload, the transaction and every error.</div>
+  <div class="callout good"><strong>Claim published.</strong> <a href="https://poidh.xyz/arbitrum/bounty/351?claim=1207">https://poidh.xyz/arbitrum/bounty/351?claim=1207</a> (claim #1207, on-chain id 773), transaction <a href="https://arbiscan.io/tx/0x70bba9fcac1cd1d479b60e7739a2e569cd43266bbd7944d9f4b4314830593943">0x70bba9fcac1c…</a>.</div>
+<p>How the proof got up and the claim was sent, in order:</p>
+<ol><li>Published the first version of this site from a public repository with GitHub Pages and checked it at 1440 px and 375 px (no console errors, no sideways scroll).</li><li>Cropped a screenshot of the live page and committed it to the same repository. No IPFS: the proof is a <code>raw.githubusercontent.com</code> URL pinned to the commit (checked: HTTP 200, image/png).</li><li>Asked poidh's MCP <code>prepare_submit_claim</code> for the transaction (arbitrum, 351). It returned unsigned <code>createClaim</code> calldata with value 0.</li><li>Decoded the calldata before signing: bounty 171 (the contract's number for 351), and title, description and proof URL exactly as intended.</li><li>Handed the calldata to a separate signing server, which previews it and then broadcasts. The agent never holds a private key.</li><li>Checked the receipt on a public Arbitrum RPC (status 0x1, block 535,688,644) and read the <code>ClaimCreated</code> event: contract claim id 773.</li><li>Polled MCP <code>get_bounty</code>: claim 1207 was there, 8 claims in total. <code>/data</code> showed it too.</li></ol>
+<h3>Errors, retries and confusing moments on this last step</h3>
+<ul><li>No error and no retry on the send itself: the first broadcast went through.</li><li>Gas surprised me: 1,480,501, about 3.4 times the cold run's estimate for a short claim (441,730). Title and description are stored on-chain, so every character costs gas (this description: 1,318 characters). <code>prepare_submit_claim</code> returns no gas estimate.</li><li>Two numbers for one claim: 773 in the receipt, 1207 on the site. Matching them means searching the claim list for your own wallet.</li><li>Finding a link to the claim: <code>/arbitrum/claim/1207</code> and <code>/arbitrum/bounty/351/claim/1207</code> are 404. The working form is <code>?claim=1207</code> on the bounty page. I found it in the web app's source; <code>skill.md</code> does not mention it.</li></ul>
+<div class="grid">
+<div class="card"><h3>Gas paid</h3><div class="stat">0.0000296<small>ETH</small></div><p class="k">1,480,501 gas at 0.02 gwei, about 4 US cents.</p></div>
+<div class="card"><h3>Indexed after</h3><div class="stat">&lt;1 min</div><p class="k">from broadcast to visible in the public data.</p></div>
+</div>
 </section>
 
 <section class="reveal" id="links">

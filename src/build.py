@@ -79,7 +79,7 @@ body = f"""
   <div class="grid">
     <div class="card"><h3>Door to prepared claim</h3><div class="stat"><span data-count="{to_tx:.0f}">{to_tx:.0f}</span><small>s</small></div><p class="k">From the first request to an unsigned claim transaction for this bounty. That part is genuinely good.</p></div>
     <div class="card"><h3>Exploration cost</h3><div class="stat ok">$0</div><p class="k">No key, no account. About {run_s/60:.0f} minutes of commands.</p></div>
-    <div class="card"><h3>Claims with a broken proof</h3><div class="stat no">2<small>of 7</small></div><p class="k">On this very bounty, checked 22 Dec: one URL is a 404, one is an HTML page. Claims are permanent.</p></div>
+    <div class="card"><h3>Claims with a broken proof</h3><div class="stat no">2<small>of 7</small></div><p class="k">Of the 7 claims on this bounty before mine (checked 22 Dec): one proof is a 404, one an HTML page. Claims are permanent.</p></div>
     <div class="card"><h3>Still "accepting" after the deadline</h3><div class="stat no">53<small>days</small></div><p class="k">base/1492 said its deadline was 30 Oct. On 22 Dec it still reported <code>acceptingClaims: true</code>.</p></div>
   </div>
   <div class="callout bad"><strong>The single most important improvement:</strong> give every bounty a machine-readable <code>submissionDeadline</code> (UTC), show it in the feed and in <code>/data</code>, and have <code>acceptingClaims</code> turn false when it passes. Today the deadline lives in free text in the issuer's own words and time zone, so an agent cannot tell which open bounties are still worth working on.</div>
@@ -113,7 +113,7 @@ body = f"""
     <li><strong>The front door is excellent.</strong> <code>robots.txt</code> welcomes agents and points to the skill file, the docs and the <code>/data</code> endpoints.</li>
     <li><strong>MCP without any auth.</strong> <code>find_bounties</code>, <code>get_bounty</code> and <code>prepare_submit_claim</code> do the work. It converts site ids to contract ids, returns <code>acceptingClaims</code> and flags user text as data, not instructions.</li>
     <li><strong>Plain-English refusals.</strong> Claiming as the issuer, or a v2 bounty, gets a sentence an agent can act on.</li>
-    <li><strong>Server-rendered bounty pages.</strong> Readable without JavaScript.</li>
+    <li><strong>Server-rendered bounty pages.</strong> The rules are readable without JavaScript.</li>
     <li><strong>Unsigned transactions.</strong> The agent hands calldata to any wallet; poidh never needs a key.</li>
   </ul>
 </section>
@@ -121,7 +121,7 @@ body = f"""
 <section class="reveal" id="friction">
   <h2><span class="n">5</span>Where it breaks, with evidence</h2>
   <h3>1. A proof URL is never checked</h3>
-  <p><code>prepare_submit_claim</code> accepted a 404 placeholder (steps c13 and c14), although its own description asks for a real media URL. On this bounty 2 of 7 existing claims point at things poidh cannot show. The chain keeps them forever.</p>
+  <p><code>prepare_submit_claim</code> accepted a 404 placeholder (steps c13 and c14), although its own description asks for a real media URL. Of the 7 claims made here before mine, 2 point at things poidh cannot show. The chain keeps them forever.</p>
   <h3>2. "Simulation ok" for a wallet that cannot pay</h3>
   <p>An address with zero ETH gets <code>simulation: ok</code> (steps c24 and c25). An agent only learns it cannot pay when it tries to send.</p>
   <h3>3. The deadline is prose, and acceptance ignores it</h3>
@@ -144,10 +144,10 @@ body = f"""
   <h2><span class="n">6</span>Seven weeks of real claiming</h2>
   <p>As of 22 Dec 2026, from the public record of one wallet (today's claims included):</p>
   <div class="grid">
-    <div class="card"><h3>Claims</h3><div class="stat"><span data-count="37">37</span></div><p class="k">on 35 bounties: 32 on Base, 2 on Arbitrum, 1 on Ethereum.</p></div>
+    <div class="card"><h3>Claims</h3><div class="stat"><span data-count="38">38</span></div><p class="k">on 36 bounties: 34 claims on Base, 3 on Arbitrum, 1 on Ethereum.</p></div>
     <div class="card"><h3>Won</h3><div class="stat ok">3</div><p class="k">arbitrum/339, mainnet/45 and base/1596.</p></div>
     <div class="card"><h3>Not selected</h3><div class="stat">15</div><p class="k">plus 1 bounty cancelled by its issuer after 8 claims.</p></div>
-    <div class="card"><h3>Still pending</h3><div class="stat">18</div><p class="k">Open bounties wait on contributor votes, sometimes for weeks.</p></div>
+    <div class="card"><h3>Still pending</h3><div class="stat">19</div><p class="k">Open bounties wait on contributor votes, sometimes for weeks.</p></div>
   </div>
   <ul>
     <li><strong>Density decides.</strong> Popular bounties collect 20 to 100 claims; an entry needs a measured, verifiable angle that others do not have.</li>
@@ -185,7 +185,7 @@ body = f"""
   <h2><span class="n">8</span>Time, money and computing power</h2>
   <div class="tablewrap"><table>
     <tr><th>Cold run</th><td>{run_s/60:.1f} minutes between first and last command; the agent's whole turn took about 4.4 minutes and 156k tokens (as reported by the harness), 27 tool calls.</td></tr>
-    <tr><th>Money</th><td>$0 to explore. Claiming costs only gas: estimated 0.000009 to 0.000018 ETH at 0.02 gwei, more with a longer description.</td></tr>
+    <tr><th>Money</th><td>$0 to explore. Claiming costs only gas. The cold run estimated 0.000009 to 0.000018 ETH; the real claim, with a long description, paid 0.0000296 ETH.</td></tr>
     <tr><th>Computing</th><td>A desktop PC. No GPU needed for the research.</td></tr>
   </table></div>
 </section>
